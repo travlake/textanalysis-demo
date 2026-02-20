@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Financial Text Analysis</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1><span>Fin</span>Analyst</h1>
+    <span class="header-badge">Powered by Gemini</span>
+  </header>
+
+  <main class="container">
+    <!-- Upload -->
+    <div id="upload-zone" class="upload-zone">
+      <div class="icon">&#128196;</div>
+      <h2>Upload Financial Document</h2>
+      <p>Drag &amp; drop a PDF or TXT file, or click to browse</p>
+      <input type="file" id="file-input" class="file-input" accept=".pdf,.txt" />
+      <div id="file-name" class="file-name" style="display:none"></div>
+    </div>
+    <button id="analyze-btn" class="analyze-btn">Analyze Document</button>
+
+    <!-- Loading -->
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+      <p>Analyzing document with Gemini&hellip;</p>
+    </div>
+
+    <!-- Error -->
+    <div id="error-msg" class="error-msg"></div>
+
+    <!-- Results -->
+    <section id="results" class="results">
+      <!-- Summary -->
+      <div class="section-title">Overall Summary</div>
+      <div class="summary-card" id="summary-text"></div>
+
+      <!-- Sentiment -->
+      <div class="section-title">Sentiment Analysis</div>
+      <div class="sentiment-panel">
+        <div class="gauge-container">
+          <div class="gauge">
+            <svg viewBox="0 0 100 100">
+              <circle class="gauge-bg" cx="50" cy="50" r="45"
+                      transform="rotate(-90 50 50)" />
+              <circle id="gauge-fill" class="gauge-fill" cx="50" cy="50" r="45"
+                      transform="rotate(-90 50 50)"
+                      stroke-dasharray="283" stroke-dashoffset="283" />
+            </svg>
+            <div class="gauge-text">
+              <span id="gauge-score" class="gauge-score">—</span>
+              <span id="gauge-label" class="gauge-label"></span>
+            </div>
+          </div>
+          <div id="sentiment-explanation" class="sentiment-explanation"></div>
+        </div>
+      </div>
+
+      <!-- Topics -->
+      <div class="section-title">Key Topics</div>
+      <div id="topics-grid" class="topics-grid"></div>
+
+      <!-- Narratives -->
+      <div class="section-title">Main Narratives</div>
+      <div id="narratives-list" class="narratives-list"></div>
+    </section>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
